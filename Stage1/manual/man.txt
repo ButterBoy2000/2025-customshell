@@ -1,0 +1,69 @@
+/* stefania omoede ogun
+sid: 2370091
+I acknowledge the dcu academic integrity policy in this submitted work */
+
+NAME : customshell.c
+
+LIBRARY:
+ library used during the developement of this shell:
+
+#include <stdio.h> provides a variety of functions for input and output file handling like:
+fgets(); getchar(); printf()
+
+
+#include <stdlib.h> provides a lots of commonly used functions. 
+atof(); atoi()
+
+#include <string.h>  many function that allows to perfom tasks on strings.
+strtok(); strncpy();
+
+#include <unistd.h> 
+
+#include <signal.h>
+
+#include "customshell.h"
+
+#include "commands.h"
+
+#include <ctype.h>
+
+
+DESCRIPTION:
+this shell has 8 inbiult commands
+
+
+COMMANDS:
+
+
+int clr_command(); 
+returns an integers and clears the terminal screen, no arguments.
+
+
+int pause_command();
+pauses the process till and enter key is pressed , no arguments. 
+
+void quit_command();
+quit the program, takes no arguments.
+
+int help_command();
+returns a  int.
+when it is called it opens the man file and print it out on the screen
+
+int cd_command(char* dir);
+takes in a char and return an int.
+checks if command has arguments and returns commands.
+
+int environ_command();
+returns int, prints out envinroment variables
+
+void echo_command(char **string);
+
+char execute_file(int argc, char *argv[]);
+
+int call_commands(char* line);
+
+char **tokenize(char *buffer,char**tokens);
+
+
+
+gcc -Wall -Wextra -pedantic *.c -o customshell && ./customshell
